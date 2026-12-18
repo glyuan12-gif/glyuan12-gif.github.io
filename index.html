@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人产品作品集 · 医证 / 一秒算绩点 GPA / 沈药南校区漫游</title>
+<meta name="description" content="三个可体验的产品项目。做一道医学文献核查题，切换绩点计算规则，或用 40 秒看完一段沈药南校区 3D 漫游。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#211f30;--muted:#5b5a6c;--p:#5930c1;--line:#e0dee7;--g:#086452}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#faf9f7;line-height:1.72;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none}
+button{background:none;font:inherit;cursor:pointer;border:0;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #d99215;outline-offset:4px}
+main,header,footer{max-width:1152px;margin:auto;padding:0 46px}
+nav,.line,.group,footer,.eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+nav a:first-child{margin-right:auto;letter-spacing:.03em}
+nav a:not(:first-child){color:var(--muted);margin-left:14px}
+nav a:hover,.sub:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(29px,4vw,46px);line-height:1.24;letter-spacing:-.035em}
+h2{font-size:clamp(24px,3vw,31px);line-height:1.28;letter-spacing:-.03em}
+h3{font-size:17px;line-height:1.55}p{color:var(--muted);font-size:15px}
+.lead{padding:39px 0 29px;align-items:end}
+.lead p{font-size:14px;margin-top:11px}
+.section{background:white;border:1px solid var(--line);border-radius:22px;padding:36px;margin-bottom:24px;display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:center;scroll-margin:20px}
+.section>*{min-width:0}
+.eyebrow{justify-content:start;font-weight:600;color:var(--p);font-size:13px;letter-spacing:.02em;margin-bottom:12px}
+.eyebrow span{font:600 14px ui-monospace,monospace;border-right:1px solid currentColor;padding-right:11px}
+.copy p{margin:14px 0 0}.copy .note{margin:10px 0 0}.group{justify-content:start;gap:12px 19px;margin-top:19px;font-size:14px;font-weight:600}
+.cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:10px;font-weight:600;background:var(--p);color:white;font-size:14px;transition:filter .2s}.cta:hover{filter:brightness(1.12)}
+.sub{color:var(--p)}
+.note,.small{font-size:12.5px;color:var(--muted);line-height:1.7}
+.exercise{background:#f4f0ff;border-radius:16px;padding:24px}
+.exercise .small{color:#604d91;margin:0 0 10px;font-weight:600}
+.options{display:flex;gap:11px;margin-top:16px}
+.options button{flex:1;border-radius:11px;background:white;padding:13px 5px;border:1.5px solid #d6ccf7;color:#462888}
+.options button strong{font-size:26px;display:block;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.options button span{display:block;font-size:12px;margin-top:2px}
+.options button[aria-pressed=true]{color:white;background:#5930c1;border-color:#5930c1}
+#feedback{font-size:14px;line-height:1.66;margin-top:13px;min-height:47px;color:#4b357a}
+#grade .eyebrow,#grade .sub{color:var(--g)}
+#grade .cta{background:var(--g)}.gradeDemo{background:#eff6f3;padding:22px 24px;border-radius:16px}
+.gradeDemo .line{font-size:14px;color:#295d51}.gradeDemo .result{font-size:30px;font-weight:700;letter-spacing:-.01em;color:var(--g)}
+.sample{display:grid;grid-template-columns:repeat(3,1fr);padding:13px 0;gap:6px}
+.sample div{line-height:1.6;font-size:13px}.sample span{color:#4b645f;font-size:12px}
+.choices{background:#dfece7;display:grid;grid-template-columns:repeat(4,1fr);border-radius:9px;padding:4px;gap:2px}
+.choices button{font-size:13px;color:#35594e;border-radius:7px;padding:6px 0}
+.choices button[aria-pressed=true]{color:#095d4a;background:white;font-weight:600;box-shadow:0 1px 3px #0c392c22}
+.gradeDemo label{font-size:13px;display:flex;align-items:center;gap:4px;cursor:pointer}
+input{accent-color:var(--g);width:16px;height:16px;margin:0 4px 0 0}
+#equation{font-size:12px;min-height:21px;color:#35594e}
+#campus{background:#181e2d;color:white;border:0;border-radius:22px;padding:36px;scroll-margin:20px}
+#campus p{color:#d5d9e1}
+#campus .eyebrow{color:#f1d298}
+#campus .cta{background:#f2daa9;color:#212638}
+#campus .sub{color:#f1d298}
+.film{display:grid;gap:31px;grid-template-columns:1.4fr 1fr;align-items:center}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;object-fit:contain;background:#0a0c13}
+.film figcaption{font-size:12px;line-height:1.6;color:#cbd0dc;margin:7px 0 0}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:26px 0 14px;border-top:1px solid #fff2;padding-top:23px}
+.stills button{text-align:left;font-size:13px;color:#f9f7ee}.stills button:hover{color:#f1d298}
+.stills img{width:100%;aspect-ratio:1.63;object-fit:cover;border-radius:8px;display:block;margin-bottom:7px}
+dialog{color:white;background:#161b2a;padding:13px;border:none;border-radius:12px;max-width:min(96vw,1180px);max-height:94vh}dialog::backdrop{background:#101322e5}
+dialog img{display:block;max-width:100%;max-height:76vh;margin:auto}dialog .line{justify-content:space-between;margin:9px 3px 0;font-size:14px}dialog button{padding:5px 10px;background:#343c52;border-radius:7px}
+footer{padding-top:25px;padding-bottom:33px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){header,main,footer{padding-left:20px;padding-right:20px}.section,.film{grid-template-columns:1fr;gap:22px}.stills{grid-template-columns:1fr 1fr}.film .copy{grid-row:1}#campus,.section{padding:24px}}
+@media(max-width:520px){header,main,footer{padding-left:13px;padding-right:13px}nav{padding:15px 0;gap:8px;font-size:12px}nav a:not(:first-child){margin-left:4px}.lead{padding:27px 5px 20px}#campus,.section{padding:19px 16px;border-radius:16px}.exercise,.gradeDemo{padding:17px 14px}.group{gap:12px 14px}.sample div,.choices button{font-size:12px}.sample span{font-size:11px}.line{gap:6px}#feedback{min-height:65px}.cta{padding:10px 13px}footer{padding-top:20px;font-size:12px}}
+</style>
+</head>
+<body id="top"><header><nav aria-label="项目导航"><a href="#top">个人作品集</a><a href="#evidence">医证</a><a href="#grade">绩点小程序</a><a href="#campus">校园漫游</a></nav>
+<div class="lead"><h1>医疗 AI 与产品设计</h1><p>三个个人项目，分别聚焦医学文献核查、学生工具和三维交互。下方可直接操作示例或观看短片。</p></div></header>
+<main>
+<section class="section" id="evidence">
+<div class="copy"><div class="eyebrow"><span>01</span>医学知识服务 · 在线原型</div>
+<h2>医证 MedEvidence</h2>
+<p>为读书会准备者设计。检索 PubMed 后，点击研究数值回到英文原句，核对剂量、时间与比较对象，再导出附有出处的笔记。</p>
+<p>我负责产品设计、方案取舍与试用反馈整理。对 30 篇开发样本进行错误分析后，优先改进了药物和结局匹配。Codex 辅助开发及测试。</p>
+<div class="group"><a class="cta" href="https://glyuan12-gif.github.io/MedEvidence/" target="_blank" rel="noopener">打开在线演示 ↗</a><a class="sub" href="https://glyuan12-gif.github.io/MedEvidence/search.html" target="_blank" rel="noopener">检索文献</a><a class="sub" href="https://github.com/glyuan12-gif/MedEvidence/blob/main/case-study.md" target="_blank" rel="noopener">产品复盘</a></div>
+<p class="note">数字核查聚焦特定英文句式，AI 解读与 PDF 提取仅用于本机版。</p></div>
+<div class="exercise"><div class="small">试做一道题　/　SUSTAIN 1 · 固定示例</div>
+<h3>第 30 周，司美格鲁肽 0.5 mg 组与安慰剂组的 HbA1c 变化相差多少？</h3>
+<div class="options"><button type="button" aria-pressed="false"><strong>−1.45</strong><span>个百分点</span></button><button type="button" aria-pressed="false"><strong>−1.43</strong><span>个百分点</span></button></div>
+<p id="feedback" aria-live="polite">两个数字都出自同一句英文摘要。点击一个数字，看看它对应的比较对象。</p>
+<a class="small sub" href="https://pubmed.ncbi.nlm.nih.gov/28110911/" target="_blank" rel="noopener">查看 PMID 28110911 原文 ↗</a></div>
+</section>
+<section class="section" id="grade"><div class="copy"><div class="eyebrow"><span>02</span>微信小程序 · 已上线</div><h2>一秒算绩点 GPA</h2>
+<p>同一份成绩单，换一套计分规则会怎样？我开发了这款小程序，支持 4 套计分规则、10 个学期，兼顾四年制与五年制学生。</p>
+<p>兼容双栏成绩卡和标准 Excel 表。导入前提示追加或替换，保留无法归类的原始字段，支持按学期导出表格或图片。</p>
+<div class="group"><button type="button" class="cta" id="copyName">复制小程序名称</button><span class="small" id="copyHint" role="status">微信搜「一秒算绩点 GPA」</span></div></div>
+<div class="gradeDemo"><div class="line"><b>试算绩点</b><span class="small">模拟数据 · 仅演示换算规则</span></div>
+<div class="sample"><div><b>96 分 · 3 学分</b><br><span>课程 A · 必修</span></div><div><b>86 分 · 2 学分</b><br><span>课程 B · 必修</span></div><div><b>76 分 · 1 学分</b><br><span>课程 C · 选修</span></div></div>
+<div class="choices" aria-label="绩点制式"><button aria-pressed="true">分段 4.0</button><button aria-pressed="false">标准 4.0</button><button aria-pressed="false">4.3 制</button><button aria-pressed="false">线性 5.0</button></div>
+<div class="line"><div>平均绩点　<output id="avg" class="result">3.33</output></div><label><input type="checkbox" id="required">仅必修课</label></div><div id="equation"></div></div>
+</section>
+<section id="campus"><div class="film">
+<figure><video controls playsinline preload="none" poster="night.jpg" aria-label="沈药南校区光迹星夜版，纯音乐校园动画" src="campus.mp4"></video><figcaption>《光迹》星夜版 · 40 秒 · 纯音乐配三维动画　<a class="sub" href="campus.mp4">单独打开视频 ↗</a></figcaption></figure>
+<div class="copy"><div class="eyebrow"><span>03</span>三维交互 · 浏览器体验</div><h2>沈阳药科大学南校区漫游</h2>
+<p>从图书馆广场出发，在地图中选楼、步行、进门，再回到原来的入口。参考校园地图和实景反馈调整地形与台阶，提供 5 栋建筑、6 处出入口和 21 个室内互动点。</p>
+<div class="group"><a class="cta" href="walk.html" target="_blank" rel="noopener">从广场开始 ↗</a><a class="sub" href="room.html" target="_blank" rel="noopener">进入室内 ↗</a></div>
+<p class="note">建议使用支持 WebGL 2 的电脑浏览器。手机请横屏，加载不畅时可直接看短片。</p></div>
+</div>
+<div class="stills"><button><img loading="lazy" src="map.jpg" alt="南校区全景">全景地图　＋</button><button><img loading="lazy" src="plaza.jpg" alt="图书馆广场">图书馆广场　＋</button><button><img loading="lazy" src="library.jpg" alt="图书馆二层">图书馆二层　＋</button><button><img loading="lazy" src="classroom.jpg" alt="三教阶梯教室">三教阶梯教室　＋</button></div>
+<p class="note">个人作品，使用 AI 辅助开发，部分地形和室内陈设为示意。仅用于体验，不提供官方导航。漫游会在浏览器本地记录模拟借阅和校园猫互动。</p>
+</section>
+</main>
+<footer><span>医学内容仅用于阅读练习，不用于诊疗决策。</span><a class="sub" href="#top">回到顶部 ↑</a></footer>
+<dialog id="viewer" aria-label="校园漫游画面"><img alt=""><div class="line"><span></span><button type="button" id="close">关闭 ×</button></div></dialog>
+<script>
+const get=id=>document.getElementById(id);
+function bind(group, handler){
+ const list=[...document.querySelectorAll(group+' button')];
+ list.forEach((el,i)=>el.onclick=()=>{list.forEach(x=>x.setAttribute('aria-pressed',String(x===el)));handler(i)});
+}
+bind('.options',i=>{get('feedback').textContent=i?'选对了。原文中的 vs placebo 对应与安慰剂组的估计差值，数值为 −1.43 个百分点。':'这是同一组相对于自身基线的变化。题目要比较两个组，请再找一次。'});
+const values=[[4,3,2],[4,3.7,2.7],[4.3,3.7,2.7],[4.6,3.6,2.6]];
+let scheme=0;
+function compute(){
+ const pts=values[scheme].slice(0,get('required').checked?2:3),credits=[3,2,1];
+ const total=pts.reduce((s,p,i)=>s+p*credits[i],0),den=pts.reduce((s,p,i)=>s+credits[i],0);
+ get('avg').textContent=(total/den).toFixed(2);get('equation').textContent='（'+pts.map((p,i)=>p+' × '+credits[i]).join(' + ')+'）÷ '+den+' 学分';
+}
+bind('.choices',i=>{scheme=i;compute()});get('required').onchange=compute;compute();
+get('copyName').onclick=async()=>{try{await navigator.clipboard.writeText('一秒算绩点 GPA');get('copyHint').textContent='已复制，到微信搜索即可。'}catch{get('copyHint').textContent='请手动复制「一秒算绩点 GPA」'}};
+const modal=get('viewer');
+document.querySelectorAll('.stills button').forEach(b=>b.onclick=()=>{
+ const source=b.querySelector('img'),img=modal.querySelector('img');img.src=source.src;img.alt=source.alt;modal.querySelector('span').textContent=source.alt;modal.showModal();
+});
+get('close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};
+</script>
+</body>
+</html>
