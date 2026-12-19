@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>一秒算绩点 GPA · 模拟试算</title>
+<style>
+:root{--ink:#14263c;--blue:#194a79;--sub:#50647a;--line:#cedbe7;--tint:#edf3f9;--paper:#f6f9fc}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 36px 36px;max-width:1140px;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:white}
+h1,h2,h3,p,dl,dd{margin:0}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0;min-width:0}
+button,a,summary,label,input[type=checkbox]{cursor:pointer;touch-action:manipulation}
+a,button,summary{color:var(--blue);font-weight:600}
+a{text-decoration:none}
+a:hover,.text:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default;opacity:.55}
+.row,nav,header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav{font-size:14px;color:var(--sub);min-height:68px;border-bottom:1px solid var(--line)}
+nav a,button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{margin:35px 0 32px}
+h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.035em;line-height:1.25;font-weight:680}
+h1 span{font-family:"Avenir Next",Arial,sans-serif}
+header p{color:var(--sub);margin-top:10px}
+.outline,.primary{font-size:14px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.outline:hover:not(:disabled){background:var(--paper);border-color:var(--blue)}
+h2{font-size:18px;font-weight:650}
+.hint,footer{font-size:14px;color:var(--sub)}
+main{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(320px,1fr);grid-template-areas:"switch answer" "courses answer";gap:30px 44px;align-items:start}
+.switch{grid-area:switch}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.choices button{display:grid;justify-items:center;gap:4px;border-radius:10px;border:1px solid var(--line);padding:14px 0;color:var(--sub);font-size:14px;font-weight:500}
+.choices button:hover{background:var(--paper);border-color:var(--blue)}
+.choices b{font:600 25px/1.25 "Avenir Next",Arial,sans-serif;color:var(--ink)}
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover,.primary{color:#fff;background:var(--blue);border-color:var(--blue)}
+.choices [aria-pressed=true] b{color:inherit}
+.courses{grid-area:courses;min-width:0}
+label{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:38px}
+input[type=checkbox]{margin:0;width:18px;height:18px;accent-color:var(--blue)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;margin-top:9px}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line);font-weight:500}
+thead th{background:var(--paper);font-size:14px;color:var(--sub)}
+th:first-child{text-align:left;padding-left:14px;width:24%}
+th:nth-child(2){width:22%}
+th:nth-child(3),th:nth-child(4){width:16%}
+tbody th small{color:var(--sub);font-size:13px;font-weight:400;margin-left:8px}
+td:last-child{font-weight:620}
+input[type=text]{width:84px;max-width:100%;border:1px solid #a3b9ce;border-radius:7px;line-height:1.3;padding:9px 2px;font-size:16px;text-align:center}
+input[type=text]:focus-visible{outline-width:2px;outline-offset:0}
+input[aria-invalid=true]{border:2px dashed var(--blue);background:var(--tint)}
+.skipped{color:var(--sub);background:var(--paper)}
+.skipped input{border-color:transparent;color:inherit;opacity:1;-webkit-text-fill-color:currentColor}
+.skipped td:last-child{font-size:13px;font-weight:500}
+#error{color:var(--blue);font-size:14px;font-weight:600;margin-top:12px}
+#error:empty{display:none}
+.actions{margin-top:14px;flex-wrap:wrap;gap:5px 12px;font-size:14px}
+.actions p{font-size:13px;color:var(--sub)}
+.answer{grid-area:answer;align-self:stretch;background:var(--tint);border-radius:14px;padding:28px 30px;color:var(--ink);min-width:0}
+.answer h2{font-size:16px}
+#active{font-size:14px;color:var(--blue);font-weight:600}
+.metric{display:flex;gap:12px;align-items:baseline;line-height:1;margin:14px 0 12px}
+#avg{font:600 72px/1.08 "Avenir Next",Arial,sans-serif;color:var(--blue);letter-spacing:-.045em}
+#max{font-size:19px;color:var(--sub)}
+.math{border-top:1px solid #bfd0e1;margin-top:22px;padding-top:21px}
+.math h3{font-size:15px}
+#equation{font-size:16px;color:var(--blue);font-weight:600;line-height:1.85;margin-top:8px}
+#equation span{white-space:nowrap}
+#total{font-size:14px;color:var(--sub);margin-top:4px}
+details{margin-top:20px;border-top:1px solid #bfd0e1}
+summary{font-size:14px;padding-top:15px}
+#rule{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:10px}
+#rule div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+#rule dt,#rule p{color:var(--sub)}
+#rule dd{font-weight:600}
+#rule p{font-size:14px;grid-column:1/-1}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;display:flex;flex-wrap:wrap;gap:5px 24px;justify-content:space-between}
+footer strong{color:var(--ink);font-weight:600}
+dialog{width:min(440px,calc(100% - 32px));border:0;border-radius:14px;background:white;color:var(--ink);padding:28px}
+dialog::backdrop{background:#14263c65}
+dialog p{margin:8px 0 14px;font-size:14px;color:var(--sub)}
+dialog dl{margin:14px 0;background:var(--paper);padding:13px 18px;border-radius:8px}
+dialog dl div+div{margin-top:6px}
+dialog button{width:100%;margin-top:10px;font-size:14px}
+@media(max-width:980px){body{padding-inline:24px}main{column-gap:24px}.answer{padding:24px 20px}.choices{gap:6px}th:first-child{padding-left:8px}.actions{align-items:start;flex-direction:column}}
+@media(max-width:820px){
+  body{max-width:650px;padding:0 20px 28px}nav{min-height:56px}header{margin:24px 0;display:grid;grid-template-columns:1fr auto;gap:7px 10px}
+  header div{display:contents}header p{grid-row:2;grid-column:1/-1;font-size:14px;margin-top:0}
+  header button{min-height:38px}.outline{padding:7px 11px}
+  main{grid-template-columns:minmax(0,1fr);grid-template-areas:"switch" "answer" "courses";gap:18px}
+  .choices{margin-top:9px}.choices button{padding:10px 0;gap:1px}
+  .answer{padding:16px 20px}.metric{margin:3px 0 2px}#avg{font-size:48px}#max{font-size:16px}
+  .math{margin-top:12px;padding-top:11px}.math h3{font-size:14px}#equation{margin-top:2px;font-size:15px;line-height:1.65}#total{font-size:13px;margin-top:1px}
+  details{margin-top:12px}summary{padding-top:10px}
+  table{margin-top:6px}.actions{flex-direction:row;align-items:center;margin-top:10px}
+  footer{margin-top:20px;font-size:13px}
+}
+@media(max-width:480px){
+  body{padding-inline:16px}nav,.hint,.choices button{font-size:13px}h1{font-size:27px}h2{font-size:17px}
+  .choices b{font-size:21px}.answer{padding:15px 16px}th:first-child{padding-left:6px}
+  th,td{padding:8px 2px;font-size:15px}thead th,tbody th small{font-size:12px}
+  tbody th small{margin-left:5px}.actions{gap:6px}
+  .actions p{max-width:58%}dialog{padding:20px}#rule{column-gap:12px}#rule div{font-size:13px}
+}
+@media(max-width:370px){body{padding-inline:12px}h1{font-size:23px}.choices button,.switch .hint{font-size:12px}.outline{padding:6px 9px;font-size:13px}.actions p{max-width:54%}tbody th small{margin-left:3px}}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}nav a{font-size:14px}
+.answer{padding:24px 26px}.math{margin-top:16px;padding-top:14px}
+.steps{display:grid;gap:6px;margin:10px 0}.steps button{padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #b8cde0;background:#fff;text-align:left;color:#183e67;font-weight:500;font-size:14px;border-radius:7px}
+.steps button:hover{border-color:var(--blue)}.steps button[aria-pressed=true]{color:#fff;background:var(--blue);border-color:var(--blue)}
+.steps b{font-size:18px}.micro{font-size:13px;color:var(--sub);line-height:1.56}
+@media(max-width:820px){.answer{padding:16px}.math{padding-top:12px;margin-top:10px}.steps{margin:6px 0}.steps button{padding:5px 10px;min-height:36px}.micro{font-size:12px}.steps b{font-size:16px}header{margin:18px 0}}
+@media(max-width:580px){nav span{display:none}}
+
+.live-link{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:13px;color:var(--blue);font-weight:600;text-decoration:none}
+.live-link .wx-frame{display:block;position:relative;overflow:hidden;width:166px;max-width:100%;aspect-ratio:1/1;background:#fff;flex-shrink:0}
+.wx-frame img{position:absolute;display:block;width:158.5106383%;max-width:none;height:auto;left:-29.787234%;top:-9.574468%}
+.live-link .wx-text{line-height:1.5;display:block;white-space:nowrap}
+.live-link .wx-caption{font-weight:500;font-size:12px;line-height:1.35;color:#50647a;display:block;margin-top:2px}
+.live-link:hover .wx-caption{text-decoration:underline;text-underline-offset:3px}
+.live-link:hover{text-decoration:none}
+@media print{.live-link .wx-caption{display:none}}
+
+.live-band{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:31px;border-top:1px solid var(--line);padding:14px 0 0}
+.live-band h2{font-size:21px;margin-bottom:4px}
+.live-band p{color:var(--sub);font-size:15px;max-width:43em}
+.live-band .live-link{align-items:center;min-height:0}
+.live-link .wx-frame{width:160px}
+nav a.live-short{font-size:14px;color:var(--blue)}
+footer{margin-top:18px}
+@media(max-width:760px){
+.live-band{display:block}.live-band h2{font-size:18px}
+.live-band .live-link{margin-top:10px;flex-direction:row;justify-content:flex-start;gap:14px;text-align:left}
+.live-band .wx-frame{width:132px}
+.live-link .wx-caption{margin-top:6px}
+}
+@media(max-width:380px){
+.live-band .wx-frame{width:111px}.live-band .live-link{gap:8px;font-size:12.5px}
+nav a,nav a.live-short{font-size:12px}nav{gap:4px}
+}
+</style>
+</head>
+<body>
+<nav><a href="index.html#more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品集</a><a class="live-short" href="#wechat">扫码体验线上版</a><a href="gpa-case.html">查看三步演示 →</a></nav>
+<header>
+  <div><h1>一秒算绩点 <span>GPA</span></h1><p>网页模拟三门课程。可以改分数、换计分规则，或只看必修课，无需提供真实成绩。</p></div>
+  <button class="outline" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.5 10a8 8 0 1 1 1.5 7"/></svg>恢复默认</button>
+</header>
+<noscript>请允许页面交互，或打开单页演示。</noscript>
+<main>
+  <section class="switch" aria-labelledby="scheme-title">
+    <div class="row"><h2 id="scheme-title">计分规则</h2><span class="hint">点选切换规则</span></div>
+    <div class="choices" role="group" aria-label="计分规则和对应的平均绩点"></div>
+  </section>
+  <section class="answer" aria-labelledby="answer-title">
+    <div class="row"><h2 id="answer-title">平均绩点</h2><span id="active"></span></div>
+    <div class="metric"><output id="avg" aria-label="平均绩点" aria-live="polite"></output><span id="max"></span></div>
+    <p class="hint" id="count"></p>
+    <div class="math"><h3>三步试用示例</h3>
+      <div class="steps">
+      <button type="button" data-demo="0"><span>分段 4.0 · 全部课程</span><b>3.33</b></button>
+      <button type="button" data-demo="1"><span>标准 4.0 · 全部课程</span><b>3.68</b></button>
+      <button type="button" data-demo="2"><span>标准 4.0 · 仅必修课</span><b>3.88</b></button>
+      </div><p class="micro">点选任一示例，恢复 96、86、76 分三门模拟课并切换到对应结果。</p>
+    </div>
+    <details><summary id="explain">查看换算规则</summary><dl id="rule"></dl></details>
+  </section>
+  <section class="courses" aria-labelledby="course-title">
+    <div class="row"><h2 id="course-title">模拟课程</h2><label><input type="checkbox" id="required" autocomplete="off">仅必修课</label></div>
+    <table aria-label="可编辑的模拟成绩和计算结果">
+      <thead><tr><th scope="col">课程</th><th scope="col">成绩</th><th scope="col">学分</th><th scope="col">绩点</th><th scope="col">学分绩点</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p role="alert" id="error"></p>
+    <div class="row actions"><p id="status" role="status">成绩可改为 0 至 100 分，支持小数。</p>
+      <button class="text" id="import" aria-haspopup="dialog">模拟导入 2 门课</button>
+    </div>
+  </section>
+</main>
+<section class="live-band" aria-label="体验线上小程序"><div><h2>在微信里用自己的成绩试算</h2><p>微信搜索「一秒算绩点 GPA」，或扫描小程序码。线上版可以导入教务系统成绩单、跨学期查看绩点，并导出表格或图片。</p></div><a class="live-link" id="wechat" href="gpa-wechat.png" target="_blank" rel="noopener noreferrer" aria-label="查看一秒算绩点 GPA 小程序线上版 1.0.0 原图"><span class="wx-frame"><img src="gpa-wechat.png" alt="一秒算绩点 GPA 微信小程序正式体验码"></span><span class="wx-text">微信扫码体验线上版 · 1.0.0<small class="wx-caption">点击查看原图 ↗</small></span></a></section><footer><span>网页演示仅用模拟课程，刷新后恢复默认。</span><a href="index.html#more">返回作品集 ↑</a></footer>
+<dialog id="confirm" aria-labelledby="prompt">
+  <h2 id="prompt">要保留原有的 3 门课吗？</h2>
+  <p>再试两门模拟课程，无需上传成绩单。</p>
+  <dl>
+    <div class="row"><dt>D · 必修</dt><dd>90 分，2 学分</dd></div>
+    <div class="row"><dt>E · 选修</dt><dd>78 分，1 学分</dd></div>
+  </dl>
+  <button class="primary" id="append">保留原课程，共看 5 门课</button>
+  <button class="outline" id="replace">只看新加入的 2 门课</button>
+  <button class="text" id="cancel" autofocus>取消</button>
+</dialog>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const rules = [
+  {id:'simple4',name:'分段 4.0',max:'4.0',bands:[[90,4],[80,3],[70,2],[60,1],[0,0]]},
+  {id:'std4',name:'标准 4.0',max:'4.0',bands:[[90,4],[85,3.7],[82,3.3],[78,3],[75,2.7],[72,2.3],[68,2],[64,1.5],[60,1],[0,0]]},
+  {id:'gpa43',name:'4.3 制',max:'4.3',bands:[[95,4.3],[90,4],[85,3.7],[80,3.3],[75,3],[70,2.7],[65,2.3],[60,2],[0,0]]},
+  {id:'linear5',name:'线性 5.0',max:'5.0'}
+]
+const samples = [['A','96',3,true],['B','86',2,true],['C','76',1,false]]
+const extra = [['D','90',2,true],['E','78',1,false]]
+let courses, selected, imported
+const buttons = rules.map((rule,i) => {
+  const button = document.createElement('button')
+  button.dataset.id = rule.id
+  button.textContent = rule.name
+  button.append(document.createElement('b'))
+  button.onclick = () => {selected = i; update()}
+  document.querySelector('.choices').append(button)
+  return button
+})
+function parseScore(value) {
+  const s = value.normalize('NFKC').trim()
+  if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)) return null
+  const score = Number(s)
+  return Number.isFinite(score) && score >= 0 && score <= 100 ? score : null
+}
+function convert(rule, score) {
+  if (rule.bands) return rule.bands.find(([min]) => score >= min)[1]
+  return score < 60 ? 0 : Math.round((score/10-5)*100)/100
+}
+function point(credit,gpa) {return Math.round(credit*gpa*100)/100}
+function display(n) {return Number.isInteger(n*10) ? n.toFixed(1) : n.toFixed(2)}
+function showRules(rule) {
+  $('rule').replaceChildren()
+  $('explain').textContent = rule.name + ' 的换算规则'
+  if (!rule.bands) {
+    const line = document.createElement('p')
+    line.textContent = '低于 60 分记为 0。60 分及以上，绩点 = 成绩 ÷ 10 − 5，四舍五入至两位小数。'
+    $('rule').append(line)
+    return
+  }
+  rule.bands.forEach(([min,value],i) => {
+    const pair = document.createElement('div')
+    const term = document.createElement('dt'), result = document.createElement('dd')
+    term.textContent = i === 0 ? min + ' 至 100 分' : min + ' 至不足 ' + rule.bands[i-1][0] + ' 分'
+    result.textContent = value.toFixed(1)
+    pair.append(term,result)
+    $('rule').append(pair)
+  })
+}
+function buildRows() {
+  $('rows').replaceChildren()
+  for (const course of courses) {
+    const [name,score,credits,required] = course
+    const tr = document.createElement('tr')
+    const label = document.createElement('th')
+    label.scope = 'row'
+    label.textContent = name
+    const type = document.createElement('small')
+    type.textContent = required ? '必修' : '选修'
+    label.append(type)
+    tr.append(label)
+    const input = document.createElement('input')
+    input.type = 'text'
+    input.inputMode = 'decimal'
+    input.autocomplete = 'off'
+    input.id = 'score-' + name
+    input.setAttribute('aria-label','课程 ' + name + ' 的成绩，0 至 100 分')
+    input.setAttribute('aria-describedby','error')
+    input.value = score
+    input.onfocus = () => input.select()
+    input.oninput = () => {course[1] = input.value; update()}
+    tr.insertCell().append(input)
+    tr.insertCell().textContent = credits
+    tr.insertCell()
+    tr.insertCell()
+    $('rows').append(tr)
+  }
+  update()
+}
+function update() {
+  const rule = rules[selected], only = $('required').checked
+  const valid = [], errors = []
+  courses.forEach(([name,value,credits,required], index) => {
+    const tr = $('rows').rows[index], input = $('score-' + name)
+    const excluded = only && !required, score = parseScore(value)
+    input.disabled = excluded
+    tr.classList.toggle('skipped',excluded)
+    input.setAttribute('aria-invalid',String(!excluded && score === null))
+    if (excluded || score === null) {
+      tr.cells[3].textContent = '—'
+      tr.cells[4].textContent = excluded ? '未计入' : '—'
+      if (!excluded) errors.push(name)
+      return
+    }
+    const gpa = convert(rule,score)
+    tr.cells[3].textContent = display(gpa)
+    tr.cells[4].textContent = point(credits,gpa).toFixed(2)
+    valid.push({score,credits,gpa})
+  })
+  const denominator = valid.reduce((sum,c) => sum + c.credits,0)
+  const blocked = errors.length > 0 || !denominator
+  $('error').textContent = errors.length ? '课程 ' + errors.join('、') + ' 的成绩无效。请输入 0 至 100 的数字。' : ''
+  $('import').disabled = blocked && !imported
+  const results = rules.map((r,i) => {
+    const sum = valid.reduce((s,c) => s + point(c.credits,convert(r,c.score)),0)
+    const avg = blocked ? '—' : (sum/denominator).toFixed(2)
+    buttons[i].setAttribute('aria-pressed',String(i === selected))
+    buttons[i].lastElementChild.textContent = avg
+    return {avg,sum}
+  })
+  $('active').textContent = rule.name
+  $('max').textContent = '/ ' + rule.max
+  $('avg').textContent = results[selected].avg
+  $('count').textContent = blocked ? '请先检查模拟成绩' :
+    (only ? '仅必修课' : '全部课程') + ' · ' + valid.length + ' 门 · 共 ' + denominator + ' 学分'
+  const original = !imported && courses.every((course,i)=>course[1]===samples[i][1])
+  const step = original && selected===0 && !only ? 0 : original && selected===1 ? (only?2:1) : -1
+  document.querySelectorAll('[data-demo]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===step)))
+  showRules(rule)
+}
+function reset() {
+  courses = samples.map(c => c.slice())
+  selected = 0
+  imported = false
+  $('required').checked = false
+  document.querySelector('details').open = false
+  $('status').textContent = '成绩可改为 0 至 100 分，支持小数。'
+  $('import').textContent = '模拟导入 2 门课'
+  $('import').setAttribute('aria-haspopup','dialog')
+  buildRows()
+}
+$('required').onchange = update
+$('reset').onclick = reset
+$('import').onclick = () => {
+  if (imported) {reset(); return}
+  $('confirm').showModal()
+}
+$('cancel').onclick = () => $('confirm').close()
+for (const mode of ['replace','append']) {
+  $(mode).onclick = () => {
+    const add = mode === 'append'
+    courses = (add ? courses : []).concat(extra.map(c => c.slice()))
+    imported = true
+    $('confirm').close()
+    $('status').textContent = add ? '已加入 2 门模拟课程，共 5 门。' : '当前只看新加入的 2 门课。'
+    $('import').textContent = '重置后再试'
+    $('import').removeAttribute('aria-haspopup')
+    buildRows()
+  }
+}
+document.querySelectorAll('[data-demo]').forEach((b,i)=>b.onclick=()=>{
+ reset()
+ selected=i===0?0:1
+ $('required').checked=i===2
+ update()
+})
+reset()
+</script>
+</body>
+</html>

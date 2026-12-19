@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>一秒算绩点 GPA · 三门课的试算演示</title>
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#14263c;--blue:#194a79;--muted:#50647a;--line:#cad9e8;--light:#ecf3fa;--paper:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#eaf0f6;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{font-weight:600;color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;color:inherit;border:none;background:none;border-radius:0;cursor:pointer;padding:0;text-align:left;min-width:0}
+button:focus-visible,a:focus-visible{outline:3px solid #2867a2;outline-offset:3px}
+nav,header,footer,.line,.app-head,.courses>div,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+nav{padding:16px max(4vw,calc((100vw - 960px)/2));background:white;font-size:14px;border-bottom:1px solid var(--line)}
+main{background:white;width:min(96%,954px);margin:20px auto;padding:38px clamp(30px,5vw,64px) 34px}
+header{color:var(--muted);font-size:14px;border-top:3px solid var(--blue);border-bottom:1px solid var(--line);padding:14px 0}
+header strong{font-size:16px;color:var(--blue)}
+footer{padding:16px 0 0;margin-top:25px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer strong{color:var(--blue)}
+h1,h2,h3,p,figure{margin:0}
+h1{margin:24px 0 10px;font-size:clamp(29px,3.4vw,38px);line-height:1.32;letter-spacing:-.03em}
+.lead{font-size:17px;max-width:46em;line-height:1.66;color:#30475e}
+h2{font-size:21px;line-height:1.45;letter-spacing:-.01em}
+.display{display:grid;grid-template-columns:1fr 1.04fr;gap:32px;align-items:center;margin:28px 0}
+.app{border:1px solid #a6bdd4;padding:14px 15px 15px;border-radius:24px;background:var(--paper);box-shadow:0 5px 18px #152d4909}
+.app-head{padding:0 2px 11px;font-size:14px}
+.app-head span{color:var(--muted);font-size:12px;letter-spacing:1px}
+.hero{background:var(--blue);border-radius:14px;color:white;padding:13px 18px 11px}
+.hero p{font-size:13px;color:#e1edf9}
+.herooutput{display:flex;align-items:baseline;gap:8px;line-height:1}
+#value{font:600 54px/1.16 'Avenir Next',Arial,sans-serif;letter-spacing:-.045em}
+#scale{font:500 18px Arial;color:#dbe8f5}
+.hero .line{padding-top:10px;margin-top:7px;border-top:1px solid #ffffff42;font-size:13px}
+#total{font-weight:600}
+.controls{gap:6px;margin:12px 0}
+.controls button{flex:1;background:white;padding:8px 3px;text-align:center;border:1px solid var(--line);border-radius:7px;white-space:nowrap;font-size:13px;font-weight:540}
+.controls button[aria-pressed=true]{background:#dfeaf6;color:var(--blue);border-color:#6c92ba;font-weight:650}
+.controls button:hover{border-color:var(--blue)}
+.courses{border:1px solid #dbe5ed;background:white;border-radius:11px;padding:0 12px}
+.courses>div{font-size:14px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px;padding:10px 0}
+.courses>div+div{border-top:1px solid #e5ebf2}
+.courses>div span:last-child{text-align:right}
+.courses>div span:nth-child(2){text-align:center}
+.courses>div:first-child{font-size:12px;color:var(--muted);padding:8px 0}
+.courses small{font-size:12px;color:var(--muted);margin-left:9px}
+#optional.skip{color:var(--muted)}
+#optional.skip span:last-child{font-size:12px}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:9px;line-height:1.52}
+.guide .line{margin-bottom:14px}
+.guide .line button{color:var(--blue);font-weight:600;font-size:14px}
+.example{display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 16px 14px;margin-top:11px}
+.example[aria-pressed=true]{background:var(--light);border-color:#7a9dbf}
+.example:hover{border-color:var(--blue)}
+.example .line{flex-wrap:nowrap;margin:0 0 5px;line-height:1.36}
+.example b{font-size:16px;font-weight:650}
+.example strong{font:600 28px/1.18 "Avenir Next",Arial;color:var(--blue);letter-spacing:-.03em}
+.example p{font-size:14.5px;line-height:1.6;color:#40556c}
+.guide>a{display:inline-block;background:var(--blue);color:white;font-size:15px;line-height:1.5;padding:10px 15px;border-radius:8px;margin-top:18px}
+.features{border-top:1px solid var(--line);padding-top:20px}
+.rows{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:15px}
+.rows b{display:block;font-size:16px;color:var(--blue);margin-bottom:5px}
+.rows p{font-size:15px;line-height:1.6;color:#354961}
+.index{font:600 14px 'Avenir Next',Arial;color:var(--blue);display:inline-block;margin-right:6px}
+.only-print{display:none}
+@media screen and (max-width:795px){
+main{width:100%;margin:9px auto 0;padding:20px 18px}.display{grid-template-columns:1fr;gap:18px;margin:20px auto;max-width:500px}.rows{grid-template-columns:1fr;gap:15px}.lead{font-size:16px}
+nav{padding:13px 16px;font-size:13px}header{font-size:13px}header strong{font-size:14px}.guide .line{margin-bottom:9px}.example .line{margin-bottom:3px}
+.guide>a{display:block;text-align:center}.features{padding-top:16px}.app{padding-inline:13px}.app-head{padding-bottom:9px}
+}
+@media screen and (max-width:375px){main{padding-inline:12px}.app{padding:12px 10px}.controls{gap:3px}.controls button{font-size:12px;padding-inline:1px}nav{padding:10px 12px;gap:7px;font-size:12px}.app-head{font-size:13px}.example{padding:10px 13px}.example b{font-size:15px}.example strong{font-size:25px}header{gap:3px;font-size:12px}.rows p{font-size:14.5px}}
+@media print{
+body{background:white}main{width:210mm;margin:0;padding:13mm 13mm 10mm;height:296mm;display:flex;flex-direction:column}
+main>*{flex-shrink:0}nav,.only-screen,.guide>a,.guide .line button{display:none!important}.only-print{display:inline}
+.display{grid-template-columns:1.02fr 1fr;gap:28px;margin:29px 0 28px}
+header{font-size:14px}h1{font-size:36px}.lead{font-size:17px}
+.guide .line{margin-bottom:12px}.example .line{margin-bottom:7px}
+.example{padding:15px 16px 16px;margin-top:14px}.example p{line-height:1.68}
+.app{box-shadow:none}.rows{gap:20px;margin-top:17px}.rows p{font-size:15px;line-height:1.7}.features{padding-top:22px}
+footer{margin-top:auto}
+}
+
+.live-link{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:13px;color:var(--blue);font-weight:600;text-decoration:none}
+.live-link .wx-frame{display:block;position:relative;overflow:hidden;width:166px;max-width:100%;aspect-ratio:1/1;background:#fff;flex-shrink:0}
+.wx-frame img{position:absolute;display:block;width:158.5106383%;max-width:none;height:auto;left:-29.787234%;top:-9.574468%}
+.live-link .wx-text{line-height:1.5;display:block;white-space:nowrap}
+.live-link .wx-caption{font-weight:500;font-size:12px;line-height:1.35;color:#50647a;display:block;margin-top:2px}
+.live-link:hover .wx-caption{text-decoration:underline;text-underline-offset:3px}
+.live-link:hover{text-decoration:none}
+@media print{.live-link .wx-caption{display:none}}
+
+.intro{display:grid;grid-template-columns:1fr 190px;align-items:center;gap:20px;margin-top:16px}
+.intro h1{margin-top:6px}
+.mark{color:var(--blue);font-size:13px;font-weight:600;letter-spacing:1px}
+@media screen and (max-width:720px){
+.intro{grid-template-columns:minmax(0,1fr);gap:12px}
+.live-link{flex-direction:row;justify-content:flex-start;gap:15px;text-align:left;padding:6px 11px 6px 6px;border:1px solid var(--line);border-radius:10px}
+.live-link .wx-frame{width:118px}
+.live-link .wx-caption{margin-top:7px}
+}
+@media screen and (max-width:375px){
+.live-link .wx-frame{width:102px}.live-link{gap:9px;font-size:12.5px;padding:4px}.intro h1{font-size:27px}
+}
+@media print{
+.intro{margin-top:7px;grid-template-columns:1fr 188px;gap:19px}
+.display{margin:17px 0 19px}
+main{padding:10mm 13mm 9mm}
+.features{padding-top:16px}.rows{margin-top:14px}
+}
+</style></head><body>
+<nav aria-label="页面导航"><a href="index.html#more">← 返回作品集</a><a href="gpa-case.pdf">查看单页 PDF</a><a href="gpa.html">自由试算 →</a></nav>
+<main>
+<header><strong>一秒算绩点 GPA</strong><span>微信小程序　 /　 功能演示</span></header>
+<div class="intro"><div><span class="mark">网页模拟试算</span><h1>三门课的绩点怎么算？</h1>
+<p class="lead">先看全部课程的平均绩点，切换计分规则，再单看必修课。<span class="only-screen">点击下方的演示步骤即可试用，无需上传成绩单。</span><span class="only-print">三步演示使用同一组模拟成绩。</span></p></div><a class="live-link" id="wechat" href="gpa-wechat.png" target="_blank" rel="noopener noreferrer" aria-label="查看一秒算绩点 GPA 小程序线上版 1.0.0 原图"><span class="wx-frame"><img src="gpa-wechat.png" alt="一秒算绩点 GPA 微信小程序正式体验码"></span><span class="wx-text">微信扫码体验线上版 · 1.0.0<small class="wx-caption">点击查看原图 ↗</small></span></a></div>
+<div class="display">
+<figure><div class="app">
+<div class="app-head"><b>一秒算绩点 GPA</b><span>模拟界面</span></div>
+<div class="hero">
+<p id="caption">平均绩点　 /　 分段 4.0</p>
+<div class="herooutput"><output id="value" aria-live="polite">3.33</output><span id="scale">/ 4.0</span></div>
+<div class="line"><span id="scopeText">全部课程</span><span id="total">3 门 · 6 学分</span></div></div>
+<div class="controls" aria-label="计分规则" role="group" id="ruleBtns">
+<button aria-pressed="true">分段 4.0</button><button aria-pressed="false">标准 4.0</button><button aria-pressed="false">4.3 制</button><button aria-pressed="false">线性 5.0</button>
+</div>
+<div class="controls" aria-label="课程范围" role="group" id="scopeBtns"><button aria-pressed="true">全部课程</button><button aria-pressed="false">仅必修课</button></div>
+<div class="courses">
+<div><span>课程</span><span>成绩</span><span>学分</span></div>
+<div><span><b>A</b><small>必修</small></span><span>96 分</span><span>3 学分</span></div>
+<div><span><b>B</b><small>必修</small></span><span>86 分</span><span>2 学分</span></div>
+<div id="optional"><span><b>C</b><small>选修</small></span><span>76 分</span><span id="optlabel">1 学分</span></div>
+</div></div>
+<figcaption>网页模拟试算　·　使用虚拟课程与成绩</figcaption></figure>
+<section class="guide" aria-label="演示案例">
+<div class="line"><h2>三步看懂绩点变化</h2><button type="button" id="reset">恢复默认</button></div>
+<button class="example" aria-pressed="true"><span class="line"><b>01　查看全部课程</b><strong>3.33</strong></span><p>选择分段 4.0 制，三门课共 6 学分。先看这学期的平均绩点。</p></button>
+<button class="example" aria-pressed="false"><span class="line"><b>02　切换计分规则</b><strong>3.68</strong></span><p>改选标准 4.0 制。三门成绩不变，86 分这门课的绩点从 3.0 变为 3.7。</p></button>
+<button class="example" aria-pressed="false"><span class="line"><b>03　只看必修课</b><strong>3.88</strong></span><p>保持标准 4.0 制，选「仅必修课」。此时只计入 A 和 B，共 5 学分。</p></button>
+<a class="only-screen" href="gpa.html">改一门分数，自己试算 →</a>
+</section></div>
+<div class="features"><h2>微信小程序里还能做什么？</h2>
+<div class="rows">
+<div><b><span class="index">01</span>导入成绩单</b><p>导入教务系统成绩单，也可以手动添加或修改课程。</p></div>
+<div><b><span class="index">02</span>跨学期查看</b><p>按学期查看成绩，或汇总多个学期的平均绩点。</p></div>
+<div><b><span class="index">03</span>保存与分享</b><p>把成绩导出为表格或图片，方便留存和分享。</p></div>
+</div></div>
+<footer><span>微信搜索「<strong>一秒算绩点 GPA</strong>」或扫描本页小程序码</span><span>一秒算绩点 GPA　 /　 功能演示</span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)]
+const rules=all('#ruleBtns button'),scopes=all('#scopeBtns button'),steps=all('.example')
+let rule=0,only=0
+function pick(r,s){
+ rule=r;only=s
+ get('caption').textContent='平均绩点　 /　 '+rules[r].textContent
+ get('value').textContent=[['3.33','3.68','3.88','3.93'],['3.60','3.88','4.06','4.20']][s][r]
+ get('scale').textContent='/ '+['4.0','4.0','4.3','5.0'][r]
+ get('scopeText').textContent=scopes[s].textContent
+ get('total').textContent=s?'2 门 · 5 学分':'3 门 · 6 学分'
+ get('optional').classList.toggle('skip',!!s)
+ get('optlabel').textContent=s?'未计入':'1 学分'
+ const step=r===0&&!s?0:r===1?1+s:-1
+ for(const [list,chosen] of [[rules,r],[scopes,s],[steps,step]])list.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)))
+}
+rules.forEach((b,i)=>b.onclick=()=>pick(i,only))
+scopes.forEach((b,i)=>b.onclick=()=>pick(rule,i))
+steps.forEach((b,i)=>b.onclick=()=>{
+ pick(...[[0,0],[1,0],[1,1]][i])
+ if(matchMedia('(max-width:795px)').matches)document.querySelector('.app').scrollIntoView({block:'nearest'})
+})
+get('reset').onclick=()=>pick(0,0)
+</script></body></html>
