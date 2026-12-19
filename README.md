@@ -1,23 +1,18 @@
-# 医疗 AI 与产品设计
+# 医疗 AI 产品作品集
 
-三个可体验的个人项目。打开 [作品集首页](index.html)，可以做一道文献核查题、切换绩点规则，或观看校园短片。下载整个目录后也可以直接打开 index.html，医证及论文来源链接需要联网。
+[浏览作品集](https://glyuan12-gif.github.io/) · [10 页作品集 PDF](portfolio.pdf) · [版本记录](CHANGELOG.md)
 
-## 01 医证 MedEvidence
+## 医证 MedEvidence
+[核查练习](https://glyuan12-gif.github.io/MedEvidence/) · [设计与评测](https://glyuan12-gif.github.io/MedEvidence/product.html) · [需求文档](https://github.com/glyuan12-gif/MedEvidence/blob/main/requirements.md) · [逐篇记录](https://glyuan12-gif.github.io/MedEvidence/evaluation.html)
 
-[在线练习](https://glyuan12-gif.github.io/MedEvidence/) · [文献检索](https://glyuan12-gif.github.io/MedEvidence/search.html) · [产品复盘](https://github.com/glyuan12-gif/MedEvidence/blob/main/case-study.md) · [评测方法](https://github.com/glyuan12-gif/MedEvidence/blob/main/evaluation.md)
+围绕读书会场景，从研究数字回查英文原句，核对时间、剂量和比较对象。公开版支持固定样例与联网检索，本机版的模型服务与 PDF 读取不在此站运行。评测使用开发集，未做独立盲测或临床验证。
 
-把剂量、时间、比较对象与英文原句一起呈现，让读者核对后再引用。负责产品设计、方案取舍与试用反馈整理，Codex 辅助开发和测试。评测使用开发样本，未做独立盲测或临床验证。公开版提供固定练习及真实联网检索，AI 解读和 PDF 提取保留在本机版。
+## 一秒算绩点 GPA
+[切换四套规则](https://glyuan12-gif.github.io/#grade) · [自由试算](gpa.html) · [三步演示](gpa-case.html) · [微信小程序码](gpa-wechat.png)
 
-## 02 一秒算绩点 GPA
+微信扫描线上版 1.0.0 小程序码，或搜索「一秒算绩点 GPA」。网站演示使用三门模拟课程，不收集真实成绩。
 
-在微信小程序中搜索 **一秒算绩点 GPA**。支持跨学期成绩导入、四种计分规则、必修课筛选与结果导出。作品集首页只用三门虚构课程展示不同规则下的结果，不读取或接收个人成绩。
+## 模拟校园
+[Blender 建模展示](campus.html) · [40 秒视频《光迹》](campus.mp4)
 
-## 03 沈阳药科大学南校区 3D 漫游
-
-[40 秒短片](campus.mp4) · [室外漫游](walk.html) · [室内漫游](room.html)
-
-![沈药南校区图书馆广场的三维模型](plaza.jpg)
-
-在网页中从图书馆广场打开地图，选「室内」进入楼宇。也可直接从寝室样间进入，使用「换楼」走访教学楼和图书馆。支持鼠标拖动和 WASD，手机建议横屏。需支持 WebGL 2 的浏览器。漫游在浏览器本地保存模拟借阅与校园猫互动。
-
-校园网页和短片是个人创作，使用 AI 辅助开发。部分地形和室内陈设为示意，不代表官方导航。Three.js 授权说明保留在漫游网页中。
+旧版[室外漫游](walk.html)和[室内探索](room.html)继续可用，需要支持 WebGL 2 的浏览器。部分地形和室内陈设为示意。旧版漫游在浏览器本地保存模拟借阅与校园猫互动。Three.js 授权说明保留在漫游网页中。校园网页和短片为个人创作，使用 AI 辅助开发。
